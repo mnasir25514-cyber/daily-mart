@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>DAILY MART | Order Receipt</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+    <!-- Receipt page specific styling -->
+    <style>
+
+        /* =========================================
+           RECEIPT PAGE
+        ========================================= */
+
+        .receipt-page {
+            min-height: 100vh;
+
+            padding: 45px 20px 70px;
+
+            background:
+                var(--green-soft);
+        }
+
+
+        .receipt-container {
+            width: 100%;
+            max-width: 760px;
+
+            margin: 0 auto;
+
+            background: var(--white);
+
+            border: 1px solid var(--border);
+
+            border-radius: 16px;
+
+            box-shadow: var(--shadow-md);
+
+            overflow: hidden;
+        }
+
+
+        /* =========================================
+           RECEIPT HEADER
+        ========================================= */
+
+        .receipt-header {
+            padding: 30px 25px;
+
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef9f2,
+                    #fffdf7
+                );
+
+            border-bottom:
+                1px solid var(--border);
+        }
+
+
+        .receipt-brand {
+            margin-bottom: 5px;
+
+            color: var(--green-dark);
+
+            font-size: 28px;
+
+            font-weight: 900;
+
+            letter-spacing: 1px;
+        }
+
+
+        .receipt-header-line {
+            width: 45px;
+            height: 3px;
+
+            margin: 8px auto 12px;
+
+            background: var(--gold);
+
+            border-radius: 10px;
+        }
+
+
+        .receipt-title {
+            color: var(--text-dark);
+
+            font-size: 22px;
+
+            font-weight: 800;
+        }
+
+
+        .receipt-subtitle {
+            margin-top: 5px;
+
+            color: var(--text-light);
+
+            font-size: 13px;
+        }
+
+
+        /* =========================================
+           RECEIPT BODY
+        ========================================= */
+
+        .receipt-body {
+            padding: 25px;
+        }
+
+
+        /* =========================================
+           ORDER INFO
+        ========================================= */
+
+        .order-info {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 12px;
+
+            margin-bottom: 25px;
+        }
+
+
+        .order-info-box {
+            padding: 13px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 9px;
+
+            background:
+                var(--cream);
+        }
+
+
+        .order-info-label {
+            display: block;
+
+            margin-bottom: 3px;
+
+            color: var(--text-light);
+
+            font-size: 11px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.6px;
+
+            font-weight: 700;
+        }
+
+
+        .order-info-value {
+            color: var(--green-dark);
+
+            font-size: 14px;
+
+            font-weight: 800;
+        }
+
+
+        /* =========================================
+           ITEMS TITLE
+        ========================================= */
+
+        .receipt-section-title {
+            display: flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            margin-bottom: 12px;
+
+            color: var(--green-dark);
+
+            font-size: 18px;
+
+            font-weight: 800;
+        }
+
+
+        .receipt-section-title::before {
+            content: "";
+
+            display: block;
+
+            width: 4px;
+            height: 20px;
+
+            background: var(--gold);
+
+            border-radius: 5px;
+        }
+
+
+        /* =========================================
+           RECEIPT ITEMS
+        ========================================= */
+
+        .receipt-items {
+            border:
+                1px solid var(--border);
+
+            border-radius: 10px;
+
+            overflow: hidden;
+        }
+
+
+        .receipt-item {
+            display: grid;
+
+            grid-template-columns:
+                1fr auto;
+
+            gap: 10px;
+
+            padding: 15px;
+
+            border-bottom:
+                1px solid var(--border);
+
+            background: var(--white);
+        }
+
+
+        .receipt-item:last-child {
+            border-bottom: none;
+        }
+
+
+        .receipt-item-name {
+            margin-bottom: 4px;
+
+            color: var(--text-dark);
+
+            font-size: 14px;
+
+            font-weight: 800;
+        }
+
+
+        .receipt-item-details {
+            color: var(--text-light);
+
+            font-size: 12px;
+        }
+
+
+        .receipt-item-price {
+            align-self: center;
+
+            color: var(--green-dark);
+
+            font-size: 14px;
+
+            font-weight: 800;
+
+            text-align: right;
+        }
+
+
+        /* =========================================
+           TOTAL
+        ========================================= */
+
+        .receipt-total-box {
+            margin-top: 20px;
+
+            padding: 17px;
+
+            border:
+                1px solid #dce8df;
+
+            border-radius: 10px;
+
+            background:
+                var(--green-light);
+        }
+
+
+        .receipt-total-row {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+        }
+
+
+        .receipt-total-label {
+            color: var(--text-dark);
+
+            font-size: 16px;
+
+            font-weight: 800;
+        }
+
+
+        .receipt-total-value {
+            color: var(--green-dark);
+
+            font-size: 22px;
+
+            font-weight: 900;
+        }
+
+
+        /* =========================================
+           CUSTOMER FORM
+        ========================================= */
+
+        .customer-section {
+            margin-top: 25px;
+        }
+
+
+        .customer-form {
+            display: grid;
+
+            gap: 13px;
+        }
+
+
+        .customer-field label {
+            display: block;
+
+            margin-bottom: 6px;
+
+            color: var(--text-medium);
+
+            font-size: 13px;
+
+            font-weight: 700;
+        }
+
+
+        .customer-field input,
+        .customer-field textarea {
+
+            width: 100%;
+
+            padding: 12px 13px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 8px;
+
+            background:
+                var(--cream);
+
+            color:
+                var(--text-dark);
+
+            font-size: 14px;
+
+            outline: none;
+
+            resize: vertical;
+
+            transition:
+                border-color 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+
+        .customer-field textarea {
+            min-height: 90px;
+        }
+
+
+        .customer-field input:focus,
+        .customer-field textarea:focus {
+
+            border-color:
+                var(--green-main);
+
+            background:
+                var(--white);
+
+            box-shadow:
+                0 0 0 3px
+                rgba(47, 143, 87, 0.08);
+        }
+
+
+        /* =========================================
+           ACTION BUTTONS
+        ========================================= */
+
+        .receipt-actions {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 10px;
+
+            margin-top: 25px;
+        }
+
+
+        .receipt-action-btn {
+            width: 100%;
+
+            padding: 13px;
+
+            border-radius: 8px;
+
+            font-size: 14px;
+
+            font-weight: 800;
+
+            transition:
+                all 0.2s ease;
+        }
+
+
+        .whatsapp-btn {
+            border:
+                1px solid var(--green-main);
+
+            background:
+                var(--green-main);
+
+            color: white;
+        }
+
+
+        .whatsapp-btn:hover {
+            background:
+                var(--green-dark);
+
+            border-color:
+                var(--green-dark);
+
+            transform:
+                translateY(-1px);
+        }
+
+
+        .back-btn {
+            border:
+                1px solid var(--border);
+
+            background:
+                var(--white);
+
+            color:
+                var(--green-dark);
+        }
+
+
+        .back-btn:hover {
+            border-color:
+                var(--green-main);
+
+            background:
+                var(--green-light);
+
+            transform:
+                translateY(-1px);
+        }
+
+
+        /* =========================================
+           MESSAGE
+        ========================================= */
+
+        .receipt-message {
+
+            margin-top: 18px;
+
+            padding: 13px;
+
+            border-radius: 8px;
+
+            text-align: center;
+
+            font-size: 13px;
+
+            display: none;
+        }
+
+
+        .receipt-message.show {
+            display: block;
+        }
+
+
+        .receipt-message.success {
+            background:
+                var(--green-light);
+
+            color:
+                var(--green-dark);
+        }
+
+
+        .receipt-message.error {
+            background:
+                #fff1f1;
+
+            color:
+                #a63b3b;
+        }
+
+
+        /* =========================================
+           EMPTY ORDER
+        ========================================= */
+
+        .empty-order {
+
+            padding: 45px 20px;
+
+            text-align: center;
+        }
+
+
+        .empty-order h2 {
+            margin-bottom: 8px;
+
+            color:
+                var(--green-dark);
+
+            font-size: 22px;
+        }
+
+
+        .empty-order p {
+            margin-bottom: 20px;
+
+            color:
+                var(--text-light);
+
+            font-size: 14px;
+        }
+
+
+        .empty-order-btn {
+            display: inline-block;
+
+            padding: 11px 22px;
+
+            border:
+                1px solid var(--green-main);
+
+            border-radius: 8px;
+
+            background:
+                var(--green-main);
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            font-weight: 800;
+        }
+
+
+        /* =========================================
+           RECEIPT FOOTER
+        ========================================= */
+
+        .receipt-footer {
+            padding: 20px;
+
+            text-align: center;
+
+            border-top:
+                1px solid var(--border);
+
+            background:
+                var(--cream);
+        }
+
+
+        .receipt-footer p {
+            color:
+                var(--text-light);
+
+            font-size: 12px;
+        }
+
+
+        /* =========================================
+           PRINT
+        ========================================= */
+
+        @media print {
+
+            .header,
+            .receipt-actions,
+            .customer-section,
+            footer {
+                display: none !important;
+            }
+
+            .receipt-page {
+                padding: 0;
+
+                background: white;
+            }
+
+            .receipt-container {
+                max-width: 100%;
+
+                border: none;
+
+                box-shadow: none;
+            }
+
+        }
+
+
+        /* =========================================
+           MOBILE
+        ========================================= */
+
+        @media (max-width: 600px) {
+
+            .receipt-page {
+                padding:
+                    20px 10px 40px;
+            }
+
+            .receipt-body {
+                padding:
+                    18px 15px;
+            }
+
+            .receipt-header {
+                padding:
+                    25px 15px;
+            }
+
+            .receipt-brand {
+                font-size:
+                    24px;
+            }
+
+            .receipt-title {
+                font-size:
+                    19px;
+            }
+
+            .order-info {
+                grid-template-columns:
+                    1fr;
+            }
+
+            .receipt-actions {
+                grid-template-columns:
+                    1fr;
+            }
+
+            .receipt-item {
+                grid-template-columns:
+                    1fr;
+            }
+
+            .receipt-item-price {
+                text-align:
+                    left;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         RECEIPT PAGE
+    ========================================= -->
+
+    <main class="receipt-page">
+
+
+        <div class="receipt-container">
+
+
+            <!-- =====================================
+                 RECEIPT HEADER
+            ====================================== -->
+
+            <div class="receipt-header">
+
+                <div class="receipt-brand">
+                    DAILY MART
+                </div>
+
+                <div class="receipt-header-line"></div>
+
+                <div class="receipt-title">
+                    Order Receipt
+                </div>
+
+                <div class="receipt-subtitle">
+                    Thank you for shopping with us
+                </div>
+
+            </div>
+
+
+            <!-- =====================================
+                 RECEIPT CONTENT
+
+                 receipt.js will fill this area
+            ====================================== -->
+
+            <div
+                class="receipt-body"
+                id="receiptContent"
+            >
+
+                <div class="empty-order">
+
+                    <h2>
+                        Loading your order...
+                    </h2>
+
+                    <p>
+                        Please wait while we prepare your receipt.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================
+                 RECEIPT FOOTER
+            ====================================== -->
+
+            <div class="receipt-footer">
+
+                <p>
+                    DAILY MART — Simple. Useful. Reliable.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </main>
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================= -->
+
+    <script src="receipt.js"></script>
+
+</body>
+
+</html>

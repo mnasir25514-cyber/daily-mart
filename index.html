@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DAILY MART | Your Daily Grocery Store</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <div class="logo">
+            <h1>DAILY MART</h1>
+        </div>
+
+        <div class="header-actions">
+
+            <button class="cart-button" id="cartButton">
+                🛒 Cart
+                <span id="cartCount">0</span>
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h4>WELCOME TO</h4>
+
+            <h1>DAILY MART</h1>
+
+            <p>
+                Your Daily Essentials,
+                Quality Products & Easy Ordering
+            </p>
+
+            <button id="shopNowBtn">
+                Shop Now
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= SEARCH ================= -->
+
+    <section class="search-section">
+
+        <div class="search-container">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search for products..."
+                autocomplete="off"
+            >
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= CATEGORIES ================= -->
+
+    <section class="categories-section" id="categoriesSection">
+
+        <div class="section-heading">
+
+            <h2>Shop by Category</h2>
+
+        </div>
+
+
+        <!-- Categories will be added automatically by JavaScript -->
+
+        <div class="categories-container" id="categoriesContainer">
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= PRODUCTS ================= -->
+
+    <section class="products-section" id="productsSection">
+
+        <div class="section-heading products-heading">
+
+            <h2 id="productsTitle">All Products</h2>
+
+            <p id="productCount"></p>
+
+        </div>
+
+
+        <!-- Products will be added automatically -->
+
+        <div class="products-container" id="productsContainer">
+
+        </div>
+
+
+        <!-- Load More -->
+
+        <div class="load-more-container">
+
+            <button id="loadMoreBtn">
+                Load More Products
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= CART PANEL ================= -->
+
+    <div class="cart-panel" id="cartPanel">
+
+        <div class="cart-header">
+
+            <h2>Your Cart</h2>
+
+            <button id="closeCartBtn">
+                ✕
+            </button>
+
+        </div>
+
+
+        <div class="cart-items" id="cartItems">
+
+            <p class="empty-cart-message">
+                Your cart is empty.
+            </p>
+
+        </div>
+
+
+        <div class="cart-footer">
+
+            <div class="cart-total">
+
+                <span>Total:</span>
+
+                <strong>
+                    PKR <span id="cartTotal">0</span>
+                </strong>
+
+            </div>
+
+
+            <button id="checkoutBtn">
+                Proceed to Checkout
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= CART OVERLAY ================= -->
+
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+
+    <!-- ================= SCROLL TO TOP ================= -->
+
+    <button id="scrollTopBtn" class="scroll-top-btn">
+        ↑
+    </button>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <h3>DAILY MART</h3>
+
+        <p>
+            Your Daily Shopping Made Simple.
+        </p>
+
+        <p class="copyright">
+            © 2026 DAILY MART. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <!-- Product data must load first -->
+
+    <script src="products.js"></script>
+
+    <!-- Main website functionality -->
+
+    <script src="app.js"></script>
+
+</body>
+</html>
